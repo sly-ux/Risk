@@ -13,6 +13,40 @@ services:
       - risk_mysql_data:/var/lib/mysql
     command: ["--default-authentication-plugin=mysql_native_password"]
 
+  # Node.js Backend (Original)
+  api-node:
+    build:
+      context: ./risk-register-api
+      dockerfile: Dockerfile
+    container_name: risk-api-node
+    ports:
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=mysql://risk:risk@mysql:3306/risk_register
+      - PORT=4000
+    depends_on:
+      - mysql
+    volumes:
+      - ./risk-register-api:/app
+      - /app/node_modules
+
+  # Python Backend (Alternative)
+  api-python:
+    build:
+      context: ./risk-register-api-python
+      dockerfile: Dockerfile
+    container_name: risk-api-python
+    ports:
+      - "4001:4001"
+    environment:
+      - DATABASE_URL=mysql+pymysql://risk:risk@mysql:3306/risk_register
+      - JWT_SECRET=your-secret-key-change-this-in-production
+      - JWT_ALGORITHM=HS256
+      - PORT=4001
+    depends_on:
+      - mysql
+    volumes:
+      - ./risk-register-api-python:/app
+
 volumes:
   risk_mysql_data:
-

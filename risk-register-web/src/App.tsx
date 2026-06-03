@@ -12,6 +12,7 @@ import { MyHistoryHubPage } from './app/pages/MyHistoryHubPage'
 import { AdminCreateUserPage } from './app/pages/AdminCreateUserPage'
 import { AdminUserTrackingPage } from './app/pages/AdminUserTrackingPage'
 import { AdminActivityLogPage } from './app/pages/AdminActivityLogPage'
+import { AdminOrgStructurePage } from './app/pages/AdminOrgStructurePage'
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/admin/create" element={<AdminCreateUserPage />} />
           <Route path="/admin/users" element={<AdminUserTrackingPage />} />
           <Route path="/admin/logs" element={<AdminActivityLogPage />} />
+          <Route path="/admin/org" element={<AdminOrgStructurePage />} />
 
           <Route path="/unit/:unitId" element={<UnitRegisterPage />} />
           <Route path="/unit/:unitId/choose" element={<UnitEntryChooserPage />} />

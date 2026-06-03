@@ -6,7 +6,8 @@ import { apiFetch, setToken, getToken } from '../storage/apiClient'
 type MeResponse = {
   user: User
   assignments: Assignment[]
-  accessibleUnitIds: string[]
+  accessibleUnitIds?: string[]
+  accessible_unit_ids?: string[]
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -14,17 +15,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [assignments, setAssignments] = useState<Assignment[]>([])
   const [accessibleUnitIds, setAccessibleUnitIds] = useState<string[]>([])
 
+  const getAccessibleUnitIds = (me: MeResponse) => me.accessibleUnitIds ?? me.accessible_unit_ids ?? []
+
   useEffect(() => {
     let cancelled = false
     const token = getToken()
     if (!token) return
-    void apiFetch('/me')
+    void apiFetch('/auth/me')
       .then((r) => r.json() as Promise<MeResponse>)
       .then((me) => {
         if (cancelled) return
         setUser(me.user)
         setAssignments(me.assignments)
-        setAccessibleUnitIds(me.accessibleUnitIds)
+        setAccessibleUnitIds(getAccessibleUnitIds(me))
       })
       .catch(() => {
         if (cancelled) return
@@ -46,11 +49,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const json = (await res.json()) as { token: string }
     setToken(json.token)
 
-    const meRes = await apiFetch('/me')
+    const meRes = await apiFetch('/auth/me')
     const me = (await meRes.json()) as MeResponse
     setUser(me.user)
     setAssignments(me.assignments)
-    setAccessibleUnitIds(me.accessibleUnitIds)
+    setAccessibleUnitIds(getAccessibleUnitIds(me))
   }, [])
 
   const logout = useCallback(() => {

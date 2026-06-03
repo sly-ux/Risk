@@ -43,8 +43,8 @@ export function HistoryPage() {
       .then((tree) => {
         if (cancelled) return
         for (const p of tree) {
-          for (const s of p.subProgrammes) {
-            const u = s.units.find((x) => x.id === unitId)
+          for (const s of p.subProgrammes ?? []) {
+            const u = (s.units ?? []).find((x) => x.id === unitId)
             if (u) {
               setUnitName(u.name)
               return

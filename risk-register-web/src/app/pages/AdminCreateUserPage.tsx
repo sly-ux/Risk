@@ -62,7 +62,7 @@ export function AdminCreateUserPage() {
   const selectedProgramme = useMemo(() => programmes.find((p) => p.id === programmeId) ?? null, [programmes, programmeId])
   const [subProgrammeId, setSubProgrammeId] = useState('')
   const selectedSubProgramme = useMemo(
-    () => selectedProgramme?.subProgrammes.find((s) => s.id === subProgrammeId) ?? null,
+    () => selectedProgramme?.subProgrammes?.find((s) => s.id === subProgrammeId) ?? null,
     [selectedProgramme, subProgrammeId],
   )
   const [unitId, setUnitId] = useState('')
@@ -73,21 +73,25 @@ export function AdminCreateUserPage() {
   useEffect(() => {
     if (!programmes.length) return
     if (programmeId) return
-    setProgrammeId(programmes[0].id)
-    setSubProgrammeId(programmes[0].subProgrammes[0]?.id ?? '')
-    setUnitId(programmes[0].subProgrammes[0]?.units[0]?.id ?? '')
+    const first = programmes[0]
+    const subs = first.subProgrammes ?? []
+    setProgrammeId(first.id)
+    setSubProgrammeId(subs[0]?.id ?? '')
+    setUnitId(subs[0]?.units[0]?.id ?? '')
   }, [programmes, programmeId])
 
   useEffect(() => {
     if (!selectedProgramme) return
-    if (selectedProgramme.subProgrammes.some((s) => s.id === subProgrammeId)) return
-    setSubProgrammeId(selectedProgramme.subProgrammes[0]?.id ?? '')
+    const subs = selectedProgramme.subProgrammes ?? []
+    if (subs.some((s) => s.id === subProgrammeId)) return
+    setSubProgrammeId(subs[0]?.id ?? '')
   }, [selectedProgramme, subProgrammeId])
 
   useEffect(() => {
     if (!selectedSubProgramme) return
-    if (selectedSubProgramme.units.some((u) => u.id === unitId)) return
-    setUnitId(selectedSubProgramme.units[0]?.id ?? '')
+    const units = selectedSubProgramme.units ?? []
+    if (units.some((u) => u.id === unitId)) return
+    setUnitId(units[0]?.id ?? '')
   }, [selectedSubProgramme, unitId])
 
   const needsSrNumber = role !== 'ADMIN'

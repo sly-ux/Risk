@@ -93,8 +93,8 @@ function UnitRegisterInner({
       .then((tree) => {
         if (cancelled) return
         for (const p of tree) {
-          for (const s of p.subProgrammes) {
-            const u = s.units.find((x) => x.id === unitId)
+          for (const s of p.subProgrammes ?? []) {
+            const u = (s.units ?? []).find((x) => x.id === unitId)
             if (u) {
               setUnitName(u.name)
               return
@@ -262,12 +262,12 @@ function UnitRegisterInner({
           preparedByRole: role.replaceAll('_', ' '),
           preparedBySrNumber: userSrNumber,
           // Header allocations from account assignments (display names).
-          subUnitName: owners?.subProgramme.name ?? 'N/A',
-          programme: owners?.programme.id ?? 'N/A',
-          subProgramme: owners?.subProgramme.id ?? 'N/A',
-          responsibleRiskOwner: owners?.owners.responsible?.[0]?.displayName ?? 'N/A',
-          accountableRiskOwner: owners?.owners.accountable?.[0]?.displayName ?? 'N/A',
-          ultimateRiskOwner: owners?.owners.ultimate?.[0]?.displayName ?? 'N/A',
+          subUnitName: owners?.subProgramme?.name ?? 'N/A',
+          programme: owners?.programme?.name ?? 'N/A',
+          subProgramme: owners?.subProgramme?.name ?? 'N/A',
+          responsibleRiskOwner: owners?.owners?.responsible?.[0]?.displayName ?? 'N/A',
+          accountableRiskOwner: owners?.owners?.accountable?.[0]?.displayName ?? 'N/A',
+          ultimateRiskOwner: owners?.owners?.ultimate?.[0]?.displayName ?? 'N/A',
         }}
       />
 
